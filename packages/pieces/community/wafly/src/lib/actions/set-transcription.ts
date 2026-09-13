@@ -1,4 +1,4 @@
-import { createAction, Property, PieceAuth } from '@activepieces/pieces-framework';
+import { createAction, Property } from '@activepieces/pieces-framework';
 import { HttpMethod } from '@activepieces/pieces-common';
 import { waflyAuth, waflyApiCall } from '../common';
 
@@ -15,10 +15,10 @@ export const setTranscription = createAction({
     idempotent: true,
   },
   props: {
-    apiKey: PieceAuth.SecretText({
+    apiKey: Property.ShortText({
       displayName: 'OpenAI API Key',
       description:
-        'Yours — the cost lands on your own OpenAI account and Wafly adds nothing. Stored encrypted and never returned by the API. Leave empty to keep the key already saved and change only the limits.',
+        'Yours — the cost lands on your own OpenAI account and Wafly adds nothing. Leave empty to keep the key already saved and change only the limits.',
       required: false,
     }),
     maxAudioSeconds: Property.Number({

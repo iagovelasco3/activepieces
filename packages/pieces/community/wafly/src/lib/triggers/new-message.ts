@@ -4,12 +4,12 @@ import {
   TriggerStrategy,
 } from '@activepieces/pieces-framework';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { waflyAuth, WaflyAuthValue } from '../common';
+import { requireWaflyCredentials, waflyAuth } from '../common';
 
 export const newMessage = createTrigger({
   auth: waflyAuth,
   name: 'new_message',
-  displayName: 'New Message Received',
+  displayName: 'New Flex Message Received',
   description:
     'Fires when the instance receives a WhatsApp message — already grouped and with voice notes transcribed.',
   type: TriggerStrategy.WEBHOOK,
@@ -59,9 +59,7 @@ export const newMessage = createTrigger({
    * never fire.
    */
   async onEnable(context) {
-    // Intentionally empty — see the note above. `context` is kept so the
-    // generic parameters stay inferable from this literal.
-    void context;
+    requireWaflyCredentials(context.auth);
   },
   async onDisable(context) {
     void context;
@@ -108,7 +106,7 @@ export const newMessage = createTrigger({
     //    name still gets through — but it costs nothing and drops traffic that
     //    was never meant for this connection.
     const payloadInstance = body['instanceId'] ?? body['instance'];
-    const connectionInstance = (context.auth as WaflyAuthValue).props.instance;
+    const connectionInstance = requireWaflyCredentials(context.auth).instance;
     if (
       typeof payloadInstance === 'string' &&
       payloadInstance !== connectionInstance

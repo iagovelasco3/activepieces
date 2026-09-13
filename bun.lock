@@ -9488,6 +9488,20 @@
         "tslib": "2.6.2",
       },
     },
+    "packages/pieces/community/wafly": {
+      "name": "@activepieces/piece-wafly",
+      "version": "0.1.1",
+      "dependencies": {
+        "@activepieces/core-piece-types": "workspace:*",
+        "@activepieces/core-utils": "workspace:*",
+        "@activepieces/pieces-common": "workspace:*",
+        "@activepieces/pieces-framework": "workspace:*",
+      },
+      "devDependencies": {
+        "tslib": "2.6.2",
+        "vitest": "3.2.6",
+      },
+    },
     "packages/pieces/community/waitwhile": {
       "name": "@activepieces/piece-waitwhile",
       "version": "0.0.8",
@@ -12400,6 +12414,8 @@
     "@activepieces/piece-vtiger": ["@activepieces/piece-vtiger@workspace:packages/pieces/community/vtiger"],
 
     "@activepieces/piece-wafeq": ["@activepieces/piece-wafeq@workspace:packages/pieces/community/wafeq"],
+
+    "@activepieces/piece-wafly": ["@activepieces/piece-wafly@workspace:packages/pieces/community/wafly"],
 
     "@activepieces/piece-waitwhile": ["@activepieces/piece-waitwhile@workspace:packages/pieces/community/waitwhile"],
 

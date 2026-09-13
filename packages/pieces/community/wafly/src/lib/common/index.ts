@@ -85,7 +85,7 @@ export async function waflyApiCall<T extends HttpMessageBody>({
   body?: unknown;
   queryParams?: QueryParams;
 }): Promise<T> {
-  const { baseUrl, instance, token, clientToken } = auth.props;
+  const { baseUrl, instance, token, clientToken } = requireWaflyCredentials(auth);
   const root = baseUrl.replace(/\/$/, '');
   const basePath = `/instances/${encodeURIComponent(
     instance
@@ -103,6 +103,25 @@ export async function waflyApiCall<T extends HttpMessageBody>({
   });
 
   return response.body;
+}
+
+export function requireWaflyCredentials(auth: unknown): WaflyCredentials {
+  if (!isRecord(auth) || !isRecord(auth['props'])) {
+    throw new Error(
+      'This action requires the Flex / Instance connection, not the Unified Product API connection.'
+    );
+  }
+  const props = auth['props'];
+  const baseUrl = stringField(props, 'baseUrl');
+  const clientToken = stringField(props, 'clientToken');
+  const instance = stringField(props, 'instance');
+  const token = stringField(props, 'token');
+  if (!baseUrl || !clientToken || !instance || !token) {
+    throw new Error(
+      'The Flex / Instance connection is incomplete. Reconnect it with Base URL, Client Token, Instance and Instance Token.'
+    );
+  }
+  return { baseUrl, clientToken, instance, token };
 }
 
 /**
@@ -126,4 +145,12 @@ export function normalizePhone(recipient: string): string {
     return value;
   }
   return value.replace(/\D/g, '');
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+function stringField(value: Record<string, unknown>, key: string): string {
+  return typeof value[key] === 'string' ? value[key].trim() : '';
 }
